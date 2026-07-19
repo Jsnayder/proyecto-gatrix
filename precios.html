@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gatrix CarWash | Lista de Precios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/precios.css">
+    <link rel="icon" href="img/Logo.png" type="image/png" />
+</head>
+<body>
+
+<header>
+    <audio src="img/Audio1.mp3" preload="auto" loop controls class="audio-player"></audio>
+    <div class="header-content">
+        <div class="logo-container">
+            <span class="logo-icon"><i class="fas fa-car-side"></i></span>
+            <h1>GATRIX CARWASH</h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="inicio.html"><i class="fas fa-star"></i> Nosotros</a></li>
+                <li><a href="ubicacion.html"><i class="fas fa-map-pin"></i> Ubicación</a></li>
+                <li><a href="servicios.html"><i class="fas fa-spa"></i> Servicios</a></li>
+                <li><a href="adicionales.html"><i class="fas fa-gem"></i> Adicionales</a></li>
+                <li><a href="precios.html" class="active"><i class="fas fa-tags"></i> Precios</a></li>
+                <li><a href="reservas.html"><i class="fas fa-calendar-check"></i> Reservas</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <h2><i class="fas fa-table"></i> Lista de Precios Gatrix</h2>
+    </section>
+
+    <section class="tabla-precios-section">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Categoría</th>
+                        <th>Servicio</th>
+                        <th>Precio (S/.)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Lavados Básicos -->
+                    <tr class="category-header">
+                        <td rowspan="4"><i class="fas fa-car-wash"></i> Lavados Básicos</td>
+                        <td>Lavado Exterior (Carrocería + Llantas)</td>
+                        <td>S/ 25.00</td>
+                    </tr>
+                    <tr>
+                        <td>Lavado Interior (Aspirado + Tablero)</td>
+                        <td>S/ 20.00</td>
+                    </tr>
+                    <tr>
+                        <td>Combo Clásico (Exterior + Interior)</td>
+                        <td>S/ 40.00</td>
+                    </tr>
+                    <tr>
+                        <td>Limpieza de Motor (Exterior)</td>
+                        <td>S/ 35.00</td>
+                    </tr>
+
+                    <!-- Detailing Premium -->
+                    <tr class="category-header">
+                        <td rowspan="4"><i class="fas fa-crown"></i> Detailing Premium</td>
+                        <td>Pulido de Faros (Par)</td>
+                        <td>S/ 45.00</td>
+                    </tr>
+                    <tr>
+                        <td>Tratamiento Acrílico (Cera en pasta)</td>
+                        <td>S/ 60.00</td>
+                    </tr>
+                    <tr>
+                        <td>Lavado de Tapas y Alfombras</td>
+                        <td>S/ 50.00</td>
+                    </tr>
+                    <tr>
+                        <td>Recubrimiento Cerámico (Desde)</td>
+                        <td>S/ 250.00</td>
+                    </tr>
+
+                    <!-- Promoción Especial -->
+                    <tr class="promo-row">
+                        <td colspan="2">
+                            <strong><i class="fas fa-fire"></i> PROMO GATRIX FULL</strong><br>
+                            <small>Exterior + Interior + Motor + Tratamiento Acrílico (Ahorras S/ 35.00)</small>
+                        </td>
+                        <td class="promo-price">S/ 120.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="nota-precios">
+            <p><i class="fas fa-info-circle"></i> Precios incluyen IGV. Aceptamos todas las tarjetas de crédito/débito, Yape y Plin.</p>
+        </div>
+    </section>
+
+    <!-- CALCULADORA DE PRESUPUESTO -->
+    <section class="calculadora-section">
+        <div class="calculadora-container">
+            <h3><i class="fas fa-calculator"></i> Ajusta tu Presupuesto</h3>
+            <p class="calculadora-subtitle">Saca tu mismo la cuenta de tu próximo servicio</p>
+            
+            <div class="calculadora-grid">
+                <div class="servicios-seleccion" id="listaServicios">
+                    <!-- Se llena con JavaScript -->
+                </div>
+                
+                <div class="resumen-panel">
+                    <h4><i class="fas fa-receipt"></i> Resumen de tu Pedido</h4>
+                    
+                    <div class="cantidad-vehiculos">
+                        <label><i class="fas fa-car"></i> Cantidad de Vehículos:</label>
+                        <div class="cantidad-control">
+                            <button class="btn-cantidad" onclick="cambiarCantidad(-1)">−</button>
+                            <span id="cantidadVehiculos">1</span>
+                            <button class="btn-cantidad" onclick="cambiarCantidad(1)">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="desglose-precios" id="desglosePrecios">
+                        <div class="desglose-item">
+                            <span>Subtotal</span>
+                            <span id="subtotal">S/ 0.00</span>
+                        </div>
+                        <div class="desglose-item">
+                            <span>IGV (18%)</span>
+                            <span id="igv">S/ 0.00</span>
+                        </div>
+                        <div class="desglose-total">
+                            <span class="total-label">TOTAL</span>
+                            <span class="total-amount" id="total">S/ 0.00</span>
+                        </div>
+                    </div>
+                    
+                    <a href="reservas.html" class="btn-reservar-calculo">
+                        <i class="fas fa-calendar-check"></i> Reservar Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <span class="logo-icon"><i class="fas fa-car-side"></i></span>
+            <h3>Gatrix CarWash</h3>
+            <p>El brillo que tu auto merece. Tecnología y pasión por los autos desde 2026.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Enlaces Rápidos</h4>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                <li><a href="inicio.html"><i class="fas fa-chevron-right"></i> Nosotros</a></li>
+                <li><a href="ubicacion.html"><i class="fas fa-chevron-right"></i> Ubicación</a></li>
+                <li><a href="servicios.html"><i class="fas fa-chevron-right"></i> Servicios</a></li>
+                <li><a href="adicionales.html"><i class="fas fa-chevron-right"></i> Adicionales</a></li>
+                <li><a href="precios.html"><i class="fas fa-chevron-right"></i> Precios</a></li>
+                <li><a href="reservas.html"><i class="fas fa-chevron-right"></i> Reservas</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contacto & Redes</h4>
+            <p><i class="fas fa-phone"></i> 987 654 321</p>
+            <p><i class="fas fa-envelope"></i> contacto@gatrixcarwash.pe</p>
+            <p><i class="fas fa-map-marker-alt"></i> Av. Los Ingenieros 456, La Molina</p>
+            <div class="social-links">
+                <a href="https://wa.me/51987654321" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Gatrix CarWash | Todos los derechos reservados</p>
+    </div>
+</footer>
+
+<script>
+// Datos de servicios con precios
+const servicios = [
+    { id: 1, nombre: 'Lavado Exterior (Carrocería + Llantas)', precio: 25.00, icono: 'fa-car-wash' },
+    { id: 2, nombre: 'Lavado Interior (Aspirado + Tablero)', precio: 20.00, icono: 'fa-wind' },
+    { id: 3, nombre: 'Combo Clásico (Exterior + Interior)', precio: 40.00, icono: 'fa-star' },
+    { id: 4, nombre: 'Limpieza de Motor (Exterior)', precio: 35.00, icono: 'fa-engine' },
+    { id: 5, nombre: 'Pulido de Faros (Par)', precio: 45.00, icono: 'fa-lightbulb' },
+    { id: 6, nombre: 'Tratamiento Acrílico (Cera en pasta)', precio: 60.00, icono: 'fa-shield-alt' },
+    { id: 7, nombre: 'Lavado de Tapas y Alfombras', precio: 50.00, icono: 'fa-couch' },
+    { id: 8, nombre: 'Recubrimiento Cerámico', precio: 250.00, icono: 'fa-shield-virus' },
+    { id: 9, nombre: 'Promo Gatrix Full (Completo)', precio: 120.00, icono: 'fa-fire', esPromo: true }
+];
+
+let cantidadVehiculos = 1;
+let serviciosSeleccionados = new Set();
+
+// Creación de lista de servicios
+function crearListaServicios() {
+    const container = document.getElementById('listaServicios');
+    container.innerHTML = '';
+    
+    servicios.forEach(servicio => {
+        const div = document.createElement('div');
+        div.className = 'servicio-option';
+        div.onclick = () => toggleServicio(servicio.id);
+        
+        div.innerHTML = `
+            <div class="servicio-check">
+                <i class="fas fa-check"></i>
+            </div>
+            <span class="servicio-name">
+                <i class="fas ${servicio.icono}"></i> ${servicio.nombre}
+                ${servicio.esPromo ? '<br><small style="color: #eab308; font-weight: 600;">¡OFERTA! Ahorras S/ 35.00</small>' : ''}
+            </span>
+            <span class="servicio-price">S/ ${servicio.precio.toFixed(2)}</span>
+        `;
+        
+        container.appendChild(div);
+    });
+}
+
+// Toggle servicio seleccionado
+function toggleServicio(id) {
+    if (serviciosSeleccionados.has(id)) {
+        serviciosSeleccionados.delete(id);
+    } else {
+        serviciosSeleccionados.add(id);
+    }
+    actualizarUI();
+    calcularPrecios();
+}
+
+// Cambiar cantidad de vehículos
+function cambiarCantidad(delta) {
+    cantidadVehiculos = Math.max(1, Math.min(10, cantidadVehiculos + delta));
+    document.getElementById('cantidadVehiculos').textContent = cantidadVehiculos;
+    calcularPrecios();
+}
+
+// Actualizar UI de selección
+function actualizarUI() {
+    const items = document.querySelectorAll('.servicio-option');
+    items.forEach((item, index) => {
+        if (serviciosSeleccionados.has(servicios[index].id)) {
+            item.classList.add('selected');
+        } else {
+            item.classList.remove('selected');
+        }
+    });
+}
+
+// Calcular precios
+function calcularPrecios() {
+    let subtotal = 0;
+    
+    serviciosSeleccionados.forEach(id => {
+        const servicio = servicios.find(s => s.id === id);
+        if (servicio) {
+            subtotal += servicio.precio;
+        }
+    });
+    
+    // Aplicar multiplicador de vehículos
+    subtotal *= cantidadVehiculos;
+    
+    const igv = subtotal * 0.18;
+    const total = subtotal + igv;
+    
+    // Actualizar display
+    document.getElementById('subtotal').textContent = `S/ ${subtotal.toFixed(2)}`;
+    document.getElementById('igv').textContent = `S/ ${igv.toFixed(2)}`;
+    document.getElementById('total').textContent = `S/ ${total.toFixed(2)}`;
+}
+
+// Inicializar
+crearListaServicios();
+calcularPrecios();
+</script>
+
+</body>
+</html>

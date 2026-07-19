@@ -1,0 +1,136 @@
+/*ADICIONALES GRID*/
+.adicionales-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 25px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.adicional-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    position: relative;
+}
+
+.adicional-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.adicional-card.destacado {
+    border: 3px solid var(--rojo-carrera);
+}
+
+.adicional-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--rojo-carrera);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    z-index: 2;
+}
+
+.promo-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #eab308;
+    color: black;
+    padding: 5px 15px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    z-index: 2;
+}
+
+.adicional-img .img-placeholder {
+    min-height: 200px;
+}
+
+.adicional-img-tag {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.adicional-info {
+    padding: 25px;
+}
+
+.adicional-info h3 {
+    font-family: var(--font-t);
+    color: var(--azul-marino);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+.adicional-info h3 i {
+    color: var(--rojo-carrera);
+}
+
+.adicional-info p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.adicional-precio {
+    display: inline-block;
+    background: var(--azul-marino);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.adicional-precio.promo-price {
+    background: #eab308;
+    color: black;
+}
+
+/*PROMO BANNER FULL CON IMAGEN DE FONDO*/
+.promo-banner-full {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.promo-banner-full .promo-content {
+    background: 
+        linear-gradient(135deg, rgba(10, 31, 68, 0.92), rgba(15, 42, 94, 0.95)),
+        url("../img/promo-bg.png") center/cover;
+    border-radius: 20px;
+    border: 2px solid var(--rojo-carrera);
+    padding: 50px 30px;
+    text-align: center;
+    color: white;
+}
+
+.promo-ahorro {
+    color: #eab308;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .promo-content h3 {
+        font-size: 1.8rem;
+    }
+    
+    .promo-price {
+        font-size: 2.5rem;
+    }
+}

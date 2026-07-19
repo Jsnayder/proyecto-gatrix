@@ -1,0 +1,90 @@
+/* UBICACION  */
+.ubicacion-detalle {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 25px 40px;
+}
+
+.mapa-grande {
+    margin-bottom: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    border: 4px solid white;
+}
+
+.mapa-img,
+.mapa-grande iframe {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.info-ubicacion {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.info-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--rojo-carrera);
+}
+
+.info-card i {
+    font-size: 2.5rem;
+    color: var(--azul-metalico);
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    font-family: var(--font-t);
+    color: var(--azul-marino);
+    margin-bottom: 20px;
+}
+
+.info-card p {
+    margin-bottom: 8px;
+}
+
+.info-card small {
+    color: #64748b;
+}
+
+/*  COMO LLEGAR */
+.como-llegar {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+.rutas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.ruta-item {
+    background: linear-gradient(135deg, #f1f5f9, white);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border-left: 4px solid var(--azul-metalico);
+}
+
+.ruta-item i {
+    font-size: 2.5rem;
+    color: var(--rojo-carrera);
+    margin-bottom: 20px;
+}
+
+.ruta-item h4 {
+    font-family: var(--font-t);
+    color: var(--azul-marino);
+    margin-bottom: 15px;
+}

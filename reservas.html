@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gatrix CarWash | Reservas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/reservas.css">
+    <link rel="icon" href="img/Logo.png" type="image/png" />
+    <!-- exportacion para pdf-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="reservas-page">
+
+<header>
+    <audio src="img/Audio1.mp3" preload="auto" loop controls class="audio-player"></audio>
+    <div class="header-content">
+        <div class="logo-container">
+            <span class="logo-icon"><i class="fas fa-car-side"></i></span>
+            <h1>GATRIX CARWASH</h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="inicio.html"><i class="fas fa-star"></i> Nosotros</a></li>
+                <li><a href="ubicacion.html"><i class="fas fa-map-pin"></i> Ubicación</a></li>
+                <li><a href="servicios.html"><i class="fas fa-spa"></i> Servicios</a></li>
+                <li><a href="adicionales.html"><i class="fas fa-gem"></i> Adicionales</a></li>
+                <li><a href="precios.html"><i class="fas fa-tags"></i> Precios</a></li>
+                <li><a href="reservas.html" class="active"><i class="fas fa-calendar-check"></i> Reservas</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <h2><i class="fas fa-calendar-plus"></i> Reserva tu Turno de Lavado</h2>
+    </section>
+
+    <section class="reservas-container">
+        <div class="reservas-info">
+            <!-- HORARIOS REDISEÑADOS -->
+            <div class="info-card horarios-section">
+                <h3><i class="fas fa-clock"></i> Horarios de Atención</h3>
+                <div class="horarios-grid">
+                    <div class="horario-dia">
+                        <div class="dia-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="dia-info">
+                            <h4>Lunes a Viernes</h4>
+                            <p>8:00 AM - 7:00 PM</p>
+                        </div>
+                        <div class="dia-horas">
+                            8:00 • 10:00 • 12:00<br>
+                            14:00 • 16:00 • 18:00
+                        </div>
+                    </div>
+                    
+                    <div class="horario-dia">
+                        <div class="dia-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="dia-info">
+                            <h4>Sábados</h4>
+                            <p>8:00 AM - 4:00 PM</p>
+                        </div>
+                        <div class="dia-horas">
+                            8:00 • 10:00 • 12:00<br>
+                            14:00 • 16:00
+                        </div>
+                    </div>
+                    
+                    <div class="horario-dia">
+                        <div class="dia-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="dia-info">
+                            <h4>Domingos</h4>
+                            <p>9:00 AM - 3:00 PM</p>
+                        </div>
+                        <div class="dia-horas">
+                            9:00 • 11:00 • 13:00<br>
+                            15:00
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Reserva por Teléfono</h3>
+                <p>Llámanos al:</p>
+                <p class="phone-number">987 654 321</p>
+                <p><small>O escríbenos por WhatsApp</small></p>
+                <a href="https://wa.me/51987654321" class="btn-wsp" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+
+        <form class="reservation-form" id="formReserva">
+            <h3><i class="fas fa-pen"></i> Formulario de Reserva</h3>
+            
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Nombre Completo:</label>
+                <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Correo Electrónico:</label>
+                <input type="email" id="email" placeholder="Ej: juan@correo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> Teléfono:</label>
+                <input type="tel" id="telefono" placeholder="Ej: 987 654 321" required>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-car"></i> Tipo de Vehículo:</label>
+                <select id="tipoVehiculo" required>
+                    <option value="">Seleccionar...</option>
+                    <option>Auto Pequeño (Sedán / Hatchback)</option>
+                    <option>Camioneta / SUV</option>
+                    <option>Camioneta Grande (4x4)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-hashtag"></i> Placa del Vehículo:</label>
+                <input type="text" id="placa" placeholder="Ej: ABC-123">
+            </div>
+            
+            <!-- Botón para calcular presupuesto -->
+            <div class="form-group">
+                <label><i class="fas fa-calculator"></i> Calcula tu Servicio:</label>
+                <a href="precios.html" class="btn-precios">
+                    <i class="fas fa-calculator"></i> Ir a la Calculadora de Precios
+                </a>
+                <p style="text-align: center; color: #64748b; margin-top: 10px; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Selecciona tus servicios y calcula el precio exacto
+                </p>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group half">
+                    <label><i class="fas fa-calendar"></i> Fecha:</label>
+                    <input type="date" id="fecha" required>
+                </div>
+                <div class="form-group half">
+                    <label><i class="fas fa-clock"></i> Hora:</label>
+                    <input type="time" id="hora" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-comment"></i> Comentarios adicionales:</label>
+                <textarea id="comentarios" placeholder="¿Algún requerimiento especial?" rows="3"></textarea>
+            </div>
+            
+            <button type="button" class="btn-submit" onclick="generarPDF()">
+                <i class="fas fa-check-circle"></i> Solicitar Reserva
+            </button>
+            
+            <p class="form-notice">
+                <i class="fas fa-info-circle"></i> Se descargará un PDF con los datos de tu reserva.
+            </p>
+        </form>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <span class="logo-icon"><i class="fas fa-car-side"></i></span>
+            <h3>Gatrix CarWash</h3>
+            <p>El brillo que tu auto merece. Tecnología y pasión por los autos desde 2026.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Enlaces Rápidos</h4>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                <li><a href="inicio.html"><i class="fas fa-chevron-right"></i> Nosotros</a></li>
+                <li><a href="ubicacion.html"><i class="fas fa-chevron-right"></i> Ubicación</a></li>
+                <li><a href="servicios.html"><i class="fas fa-chevron-right"></i> Servicios</a></li>
+                <li><a href="adicionales.html"><i class="fas fa-chevron-right"></i> Adicionales</a></li>
+                <li><a href="precios.html"><i class="fas fa-chevron-right"></i> Precios</a></li>
+                <li><a href="reservas.html"><i class="fas fa-chevron-right"></i> Reservas</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contacto & Redes</h4>
+            <p><i class="fas fa-phone"></i> 987 654 321</p>
+            <p><i class="fas fa-envelope"></i> contacto@gatrixcarwash.pe</p>
+            <p><i class="fas fa-map-marker-alt"></i> Av. Los Ingenieros 456, La Molina</p>
+            <div class="social-links">
+                <a href="https://wa.me/51987654321" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Gatrix CarWash | Todos los derechos reservados</p>
+    </div>
+</footer>
+
+<script>
+function generarPDF() {
+    // Obtener valores del formulario
+    const nombre = document.getElementById('nombre').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+    const tipoVehiculo = document.getElementById('tipoVehiculo').value;
+    const placa = document.getElementById('placa').value.trim();
+    const fecha = document.getElementById('fecha').value;
+    const hora = document.getElementById('hora').value;
+    const comentarios = document.getElementById('comentarios').value.trim();
+
+    // Validar campos obligatorios
+    if (!nombre || !email || !telefono || !tipoVehiculo || !fecha || !hora) {
+        alert('Por favor completa todos los campos obligatorios (marcados con *)');
+        return;
+    }
+
+    // Crear PDF
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    
+    // Colores Gatrix
+    const azulMarino = [10, 31, 68];
+    const rojoCarrera = [225, 29, 72];
+    const blanco = [255, 255, 255];
+    const gris = [100, 116, 139];
+
+    // Fondo del encabezado
+    doc.setFillColor(azulMarino[0], azulMarino[1], azulMarino[2]);
+    doc.rect(0, 0, 210, 45, 'F');
+    
+    // Línea decorativa roja
+    doc.setFillColor(rojoCarrera[0], rojoCarrera[1], rojoCarrera[2]);
+    doc.rect(0, 45, 210, 3, 'F');
+
+    // Logo / Título
+    doc.setTextColor(blanco[0], blanco[1], blanco[2]);
+    doc.setFontSize(24);
+    doc.setFont('helvetica', 'bold');
+    doc.text('GATRIX CARWASH', 105, 25, { align: 'center' });
+    
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.text('COMPROBANTE DE RESERVA', 105, 35, { align: 'center' });
+
+    // Número de reserva (simulado)
+    const numReserva = 'GRX-' + Date.now().toString().slice(-6);
+    doc.setTextColor(gris[0], gris[1], gris[2]);
+    doc.setFontSize(9);
+    doc.text('N° Reserva: ' + numReserva, 195, 15, { align: 'right' });
+    
+    const fechaActual = new Date().toLocaleDateString('es-PE', {
+        year: 'numeric', month: 'long', day: 'numeric'
+    });
+    doc.text('Fecha emisión: ' + fechaActual, 195, 21, { align: 'right' });
+
+    // Datos del cliente
+    let y = 65;
+    doc.setTextColor(azulMarino[0], azulMarino[1], azulMarino[2]);
+    doc.setFontSize(16);
+    doc.setFont('helvetica', 'bold');
+    doc.text('DATOS DEL CLIENTE', 15, y);
+    
+    // Línea separadora
+    doc.setDrawColor(rojoCarrera[0], rojoCarrera[1], rojoCarrera[2]);
+    doc.setLineWidth(0.5);
+    doc.line(15, y + 3, 195, y + 3);
+    
+    y += 15;
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(0, 0, 0);
+
+    const datosCliente = [
+        ['Nombre Completo:', nombre],
+        ['Correo Electrónico:', email],
+        ['Teléfono:', telefono],
+        ['Tipo de Vehículo:', tipoVehiculo],
+        ['Placa:', placa || 'No especificada']
+    ];
+
+    datosCliente.forEach(([label, value]) => {
+        doc.setFont('helvetica', 'bold');
+        doc.text(label, 20, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(value, 70, y);
+        y += 9;
+    });
+
+    // Datos de la cita
+    y += 8;
+    doc.setTextColor(azulMarino[0], azulMarino[1], azulMarino[2]);
+    doc.setFontSize(16);
+    doc.setFont('helvetica', 'bold');
+    doc.text('DETALLES DE LA CITA', 15, y);
+    
+    doc.setDrawColor(rojoCarrera[0], rojoCarrera[1], rojoCarrera[2]);
+    doc.line(15, y + 3, 195, y + 3);
+    
+    y += 15;
+    doc.setFontSize(11);
+    doc.setTextColor(0, 0, 0);
+
+    const fechaFormateada = fecha ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-PE', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    }) : 'No especificada';
+
+    const datosCita = [
+        ['Fecha:', fechaFormateada],
+        ['Hora:', hora + ' hrs'],
+        ['Comentarios:', comentarios || 'Ninguno']
+    ];
+
+    datosCita.forEach(([label, value]) => {
+        doc.setFont('helvetica', 'bold');
+        doc.text(label, 20, y);
+        doc.setFont('helvetica', 'normal');
+        
+        // Si es comentarios y es largo, ajustar
+        if (label === 'Comentarios:') {
+            const splitText = doc.splitTextToSize(value, 120);
+            doc.text(splitText, 70, y);
+            y += (splitText.length * 7);
+        } else {
+            doc.text(value, 70, y);
+            y += 9;
+        }
+    });
+
+    // Información del local
+    y += 8;
+    doc.setTextColor(azulMarino[0], azulMarino[1], azulMarino[2]);
+    doc.setFontSize(16);
+    doc.setFont('helvetica', 'bold');
+    doc.text('INFORMACIÓN DEL LOCAL', 15, y);
+    
+    doc.setDrawColor(rojoCarrera[0], rojoCarrera[1], rojoCarrera[2]);
+    doc.line(15, y + 3, 195, y + 3);
+    
+    y += 15;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(0, 0, 0);
+
+    const infoLocal = [
+        'Dirección: Av. Los Ingenieros 456, La Molina - Lima',
+        'Teléfono: 987 654 321',
+        'Email: contacto@gatrixcarwash.pe',
+        'Horario: Lun-Vie 8am-7pm | Sáb 8am-4pm | Dom 9am-3pm'
+    ];
+
+    infoLocal.forEach(line => {
+        doc.text(line, 20, y);
+        y += 7;
+    });
+
+    // Pie de página
+    y = 260;
+    doc.setFillColor(azulMarino[0], azulMarino[1], azulMarino[2]);
+    doc.rect(0, y, 210, 20, 'F');
+    
+    doc.setTextColor(blanco[0], blanco[1], blanco[2]);
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Gatrix CarWash - El brillo que tu auto merece', 105, y + 8, { align: 'center' });
+    doc.text('www.gatrixcarwash.pe | contacto@gatrixcarwash.pe', 105, y + 15, { align: 'center' });
+
+    // Descargar PDF
+    const nombreArchivo = nombre.replace(/\s+/g, '_').toLowerCase();
+    doc.save('Reserva_Gatrix_' + nombreArchivo + '.pdf');
+
+    // Mensaje de confirmación
+    alert('¡Reserva generada con éxito!\n\nSe ha descargado tu comprobante PDF.\nN° de Reserva: ' + numReserva + '\n\nTe contactaremos por WhatsApp para confirmar.');
+}
+</script>
+
+</body>
+</html>

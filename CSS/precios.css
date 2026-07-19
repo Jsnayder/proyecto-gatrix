@@ -1,0 +1,340 @@
+/* TABLA PRECIOS */
+.tabla-precios-section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 25px 40px;
+}
+
+.table-container {
+    background: white;
+    border-radius: 20px;
+    overflow-x: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    background: var(--azul-marino);
+    color: white;
+    padding: 18px 20px;
+    text-align: left;
+    font-family: var(--font-t);
+    letter-spacing: 1.5px;
+    font-size: 1.1rem;
+}
+
+td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover td {
+    background: #f1f5f9;
+}
+
+.category-header td:first-child {
+    background: #eef2ff;
+    font-weight: 600;
+    color: var(--azul-metalico);
+}
+
+.category-header td:first-child i {
+    color: var(--rojo-carrera);
+    margin-right: 8px;
+}
+
+.promo-row {
+    background: linear-gradient(135deg, #fef3c7, #fffbeb);
+}
+
+.promo-row td {
+    font-size: 1.1rem;
+}
+
+.promo-row .promo-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--rojo-carrera);
+}
+
+.nota-precios {
+    text-align: center;
+    padding: 20px;
+    background: #f1f5f9;
+    border-radius: 15px;
+    color: #64748b;
+}
+
+.nota-precios i {
+    color: var(--azul-metalico);
+    margin-right: 8px;
+}
+
+/* CALCULADORA DE PRESUPUESTO */
+.calculadora-section {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 25px 40px;
+}
+
+.calculadora-container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    border-top: 6px solid var(--rojo-carrera);
+}
+
+.calculadora-container h3 {
+    font-family: var(--font-t);
+    color: var(--azul-marino);
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.calculadora-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.calculadora-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.servicios-seleccion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.servicio-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    background: #fafafa;
+}
+
+.servicio-option:hover {
+    border-color: var(--azul-metalico);
+    background: #f0f4ff;
+}
+
+.servicio-option.selected {
+    border-color: var(--rojo-carrera);
+    background: #fff5f5;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.15);
+}
+
+.servicio-option input[type="checkbox"] {
+    display: none;
+}
+
+.servicio-check {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.servicio-option.selected .servicio-check {
+    background: var(--rojo-carrera);
+    border-color: var(--rojo-carrera);
+    color: white;
+}
+
+.servicio-check i {
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: 0.3s;
+    color: white;
+}
+
+.servicio-option.selected .servicio-check i {
+    opacity: 1;
+}
+
+.servicio-name {
+    flex: 1;
+    font-weight: 600;
+    color: var(--azul-marino);
+    font-size: 0.95rem;
+}
+
+.servicio-price {
+    font-weight: bold;
+    color: var(--rojo-carrera);
+    font-size: 1.1rem;
+    margin-left: 15px;
+    white-space: nowrap;
+}
+
+/* RESUMEN */
+.resumen-panel {
+    background: linear-gradient(135deg, #f8fafc, #f0f4ff);
+    border-radius: 20px;
+    padding: 30px;
+    border: 2px solid #e2e8f0;
+}
+
+.resumen-panel h4 {
+    font-family: var(--font-t);
+    color: var(--azul-marino);
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.cantidad-vehiculos {
+    margin-bottom: 30px;
+}
+
+.cantidad-vehiculos label {
+    display: block;
+    font-weight: 600;
+    color: var(--azul-marino);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.cantidad-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-cantidad {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--azul-metalico);
+    background: white;
+    color: var(--azul-metalico);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.btn-cantidad:hover {
+    background: var(--azul-metalico);
+    color: white;
+}
+
+#cantidadVehiculos {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--azul-marino);
+    min-width: 50px;
+    text-align: center;
+}
+
+.desglose-precios {
+    margin-top: 25px;
+}
+
+.desglose-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.desglose-item:last-child {
+    border-bottom: none;
+}
+
+.desglose-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    margin-top: 15px;
+    border-top: 3px solid var(--rojo-carrera);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.total-label {
+    color: var(--azul-marino);
+    font-family: var(--font-t);
+}
+
+.total-amount {
+    color: var(--rojo-carrera);
+}
+
+.btn-reservar-calculo {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    text-align: center;
+    background: var(--azul-metalico);
+    color: white;
+    padding: 16px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-sizing: border-box;
+}
+
+.btn-reservar-calculo:hover {
+    background: var(--rojo-carrera);
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.4);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .calculadora-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .calculadora-container {
+        padding: 25px;
+    }
+    
+    .calculadora-container h3 {
+        font-size: 1.5rem;
+    }
+    
+    .servicio-name {
+        font-size: 0.85rem;
+    }
+}
